@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Conexión a la base de datos -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/gestion_maritima?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+
+        <!-- Dialecto SQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Nombres de tablas y columnas en minúsculas y con guiones bajos (Barco → barco),
+             igual que hará Spring Boot a partir del Cap 10 -->
+        <property name="hibernate.physical_naming_strategy">
+            org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+        </property>
+
+        <!-- Gestión automática de tablas -->
+        <property name="hibernate.hbm2ddl.auto">create</property>
+
+        <!-- Mostrar SQL en consola y formatearlo -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- Entidades mapeadas (las iremos descomentando en Caps 4 y 5) -->
+        <mapping class="com.mycompany.hibernate.modelo.Barco" />
+        <mapping class="com.mycompany.hibernate.modelo.Amarre" />
+        <mapping class="com.mycompany.hibernate.modelo.Regata" />
+        <mapping class="com.mycompany.hibernate.modelo.Mantenimiento" />
+
+    </session-factory>
+</hibernate-configuration>
