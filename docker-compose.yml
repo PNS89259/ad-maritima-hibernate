@@ -1,0 +1,25 @@
+# Docker Compose para Gestión Marítima
+# Arranque:  docker-compose up -d
+# Parada:    docker-compose down
+# Logs:      docker-compose logs -f mysql
+# Acceso CLI: docker exec -it mysql-maritima mysql -u root -p
+
+name: gestionmaritimahibernate
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-maritima
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gestion_maritima
+      MYSQL_USER: maritima
+      MYSQL_PASSWORD: maritima
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
